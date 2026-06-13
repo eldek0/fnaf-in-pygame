@@ -34,8 +34,11 @@ class App:
 		pygame.display.set_caption(caption) # Win's name
 
 		# Icon
-		icon = pygame.image.load("icon.ico")
-		pygame.display.set_icon(icon)
+		try:
+			icon = pygame.image.load("icon.ico")
+			pygame.display.set_icon(icon)
+		except (pygame.error, FileNotFoundError):
+			pass
 
 		# Shaders
 		self.set_shaders()
@@ -87,8 +90,8 @@ class App:
 		self.uiShader = pygame_shaders.Shader(default[0], default[1], self.uiSurface)
 		self.minigamesShader = pygame_shaders.Shader(minigames[0], minigames[1], self.minigamesSurface)
 
-	def get_deltatime(self):
-		self.deltaTime = self.clock.tick(self.frames_per_second) / 10.3
+	def get_deltatime(self, dt):
+		self.deltaTime = dt / 10.3
 
 	def loop(self):
 		while self.playing == True:
@@ -109,7 +112,7 @@ class App:
 				pygame.display.set_caption(str(round(self.clock.get_fps(), 2)) ) # Win's name
 
 			#DeltaTime
-			self.get_deltatime()
+			self.get_deltatime(self.game_fps)
 
 			self.game_events(events)
 
